@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plait: the design system</title>
+<meta name="description" content="How Plait is drawn: one cord, a set of knots, quiet grounds, three heights and a spring.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="plait.css"><link rel="stylesheet" href="design.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="brand" href="index.html" aria-label="Plait, home"><span data-logo></span>Plait</a>
+  <nav aria-label="Page"><a class="b" href="#cord">Cord</a><a class="b" href="#icons">Icons</a><a class="b" href="#colour">Colour</a><a class="b" href="#depth">Depth</a><a class="b" href="#motion">Motion</a><a class="b" href="#parts">Parts</a></nav>
+  <button class="b ico" id="theme" aria-label="Switch between light and dark" data-i="moon"></button>
+  <a class="b go acc" data-get>Download</a>
+</div></header>
+<main id="main">
+<section class="in top">
+  <h1>Everything here is made from one cord.</h1>
+  <div class="word"><canvas id="word" aria-hidden="true"></canvas></div>
+  <label class="type"><span>Type a word and Plait ties it</span><input id="say" maxlength="14" value="untangle" autocomplete="off" spellcheck="false"></label>
+</section>
+
+<section class="in part" id="cord">
+  <div class="head"><h2>The cord carries the meaning.</h2><p>It is never decoration in the app. A strand is an AI, its place says what the AI is doing, and a crossing is an event.</p></div>
+  <div class="laws" id="laws"></div>
+  <div class="bench"><canvas id="bench" role="img" aria-label="A plaited cord that changes with the three controls"></canvas><div class="vat" id="cordVat"></div></div>
+</section>
+
+<section class="in part" id="icons">
+  <div class="head"><h2>Icons tied from the same line.</h2><p>One line, 1.7 wide on a 24 grid, round ends. Where a line would cross itself it stops short, the way cord disappears behind cord. Press one to copy its SVG.</p></div>
+  <div class="knots" id="knots"></div>
+  <div class="set" id="set"></div>
+  <p class="said soft" id="said" role="status"></p>
+</section>
+
+<section class="in part" id="colour">
+  <div class="head"><h2>Colour belongs to the AIs.</h2><p>Grounds stay quiet so that a strand is the only loud thing on the screen. If something is rose, Claude did it. Every pair of text and ground passes 4.5 to 1.</p></div>
+  <div class="worlds"><div data-theme="light" class="world"></div><div data-theme="dark" class="world"></div></div>
+</section>
+
+<section class="in part" id="depth">
+  <div class="head"><h2>Three heights, one light.</h2><p>Light comes from above, so raised things carry a bright top edge and a soft shadow below. Height tells you what can move.</p></div>
+  <div class="heights"><div class="h1x"><b>Resting</b><span>Buttons and the chosen row</span></div><div class="h2x"><b>Floating</b><span>The message box and the work sheet</span></div><div class="h3x"><b>In your hand</b><span>Menus and anything being dragged</span></div></div>
+</section>
+
+<section class="in part" id="motion">
+  <div class="head"><h2>Press, and it gives.</h2><p>Controls sink at once and spring back, passing their place by 8% before they settle. Panels arrive on a curve that never overshoots. Press one to see it at half speed. With reduced motion on, both become instant.</p></div>
+  <div class="moves"><button class="move" data-c="spring"><svg viewBox="0 0 200 120" aria-hidden="true"></svg><b>Spring</b><span class="soft">Things you touch, 450 ms</span><i class="ball"></i></button><button class="move" data-c="out"><svg viewBox="0 0 200 120" aria-hidden="true"></svg><b>Glide</b><span class="soft">Things that arrive, 380 ms</span><i class="ball"></i></button></div>
+</section>
+
+<section class="in part" id="parts">
+  <div class="head"><h2>Parts you can press.</h2><p>These are the app’s own controls. Hover, press and tab through them.</p></div>
+  <div class="bits">
+    <div><button class="b go claude">Allow once</button><button class="b up">Allow in this work</button><button class="b">Don’t allow</button></div>
+    <div id="sends"></div>
+    <div><button class="b up" disabled>Not ready</button><button class="switch" role="switch" aria-checked="true" aria-label="Example switch"></button><button class="switch" role="switch" aria-checked="false" aria-label="Example switch"></button></div>
+    <div id="cords"></div>
+  </div>
+</section>
+
+<section class="in part" id="words">
+  <div class="head"><h2>It says what happened.</h2><p>Plain words, no blame, and always the next step.</p></div>
+  <dl class="said2"><div><dt>Claude is out until 4:10 PM. Continue with ChatGPT?</dt><dd>Rate limit exceeded (429)</dd></div><div><dt>Changed 2 files. Not checked.</dt><dd>Success!</dd></div><div><dt>Plait is not sure that this answer made these changes.</dt><dd>Undo may cause data loss. Proceed?</dd></div></dl>
+</section>
+</main>
+<footer class="in"><a class="b up big" href="index.html"><span data-i="back"></span>Back to Plait</a><p class="small soft">Plait is an independent project. It is not made or endorsed by Anthropic, OpenAI or Google. The knots are Plait’s own drawings, not those companies’ logos.</p></footer>
+<script src="icons.js"></script><script src="cord.js"></script><script src="common.js"></script><script src="design.js"></script>
+</body>
+</html>

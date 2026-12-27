@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plait: one Windows app for your own AIs</title>
+<meta name="description" content="Plait keeps your Claude, ChatGPT and Gemini work in one Windows app, shows which AI did what, and lets the next one carry on when one runs out.">
+<meta name="theme-color" content="#dfe5ed" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1016" media="(prefers-color-scheme:dark)">
+<meta property="og:title" content="Plait"><meta property="og:description" content="When one AI runs out, the next one carries on."><meta property="og:type" content="website">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="plait.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="brand" href="index.html" aria-label="Plait, home"><span data-logo></span>Plait</a>
+  <nav aria-label="Page"><a class="b" href="#handoff">Handoff</a><a class="b" href="#record">Who did what</a><a class="b" href="#team">Teams</a><a class="b" href="#questions">Questions</a><a class="b" href="design.html">Design</a></nav>
+  <button class="b ico" id="theme" aria-label="Switch between light and dark" data-i="moon"></button>
+  <a class="b go acc" data-get>Download</a>
+</div></header>
+
+<main id="main">
+<div id="strand" aria-hidden="true"></div>
+
+<section class="hero in">
+  <div class="word"><canvas id="word" aria-hidden="true"></canvas></div>
+  <div class="lead">
+    <h1>When one AI runs out, the next one carries on.</h1>
+    <div><p>Plait keeps your Claude, ChatGPT and Gemini work in one Windows app, sorted by what you are working on. You always see which AI did what.</p>
+    <div class="acts"><a class="b go acc big" data-get><span data-i="down"></span>Download for Windows</a><a class="b up big" href="#handoff">Watch a handoff</a></div>
+    <p class="small soft">Version 1.3.0, 105 MB. Uses the AI accounts you already have.</p></div>
+  </div>
+</section>
+
+<div class="gap" data-lead="0"></div>
+
+<section id="handoff" class="play" aria-label="How a handoff works"><div class="pin in">
+  <div class="tell">
+    <div class="step on"><h2>Start with the AI you like.</h2><p>Type, and Plait suggests where the work belongs. Every answer hangs on the strand of the AI that wrote it.</p></div>
+    <div class="step"><h2>It hits its limit halfway.</h2><p>An AI that has run out cannot write you a summary. Plait has kept one all along: what you asked for, the last thing that failed and the newest messages. Edit it before it goes.</p></div>
+    <div class="step"><h2>The next one takes the thread.</h2><p>Same conversation, same files. The strands cross at the exact place where the work changed hands.</p></div>
+    <div class="dots" role="group" aria-label="Steps"><button aria-label="Start"></button><button aria-label="Limit"></button><button aria-label="Handoff"></button></div>
+  </div>
+  <div class="app" id="demo">
+    <div class="atop"><span data-i="back"></span><b>Osmosis essay</b><span class="tagx"><i class="sp" style="--h:145" data-i="leaf"></i>BIO 204</span><span class="tagx"><i data-i="tag"></i>Assignment</span></div>
+    <div class="talk" id="talk"></div>
+    <div class="comp claude" id="comp" aria-hidden="true"><span class="soft">Reply, or switch AI and keep going</span><div class="tools"><span data-i="clip" class="soft"></span><span class="ai" id="who"></span><span class="b go send" data-i="send"></span></div></div>
+  </div>
+</div></section>
+
+<div class="gap" data-lead="1"></div>
+
+<section id="record" class="in rec">
+  <div class="head"><h2>Months later, you still know who did what.</h2><p>Each piece of work carries its own cord. The thick strand was doing the work. Where two cross, it changed hands. Pick one to read its record.</p></div>
+  <div class="two"><div class="rows" id="rows" role="tablist" aria-label="Sample work"></div>
+  <div class="slip" id="slip" role="tabpanel" aria-live="polite"></div></div>
+</section>
+
+<div class="gap" data-lead="2"></div>
+
+<section id="team" class="sheet" data-theme="dark"><div class="in">
+  <div class="head"><h2>Or put them all on it at once.</h2><p>One AI leads. The others work on their own plans, and you approve every team before it starts. Plain words work too: “team up with Gemini and ChatGPT to…”</p></div>
+  <div class="cmds" id="cmds" role="tablist" aria-label="Team commands"></div>
+  <div class="fan" id="fan" role="tabpanel"></div>
+  <p class="end" id="fanNote" aria-live="polite"></p>
+</div></section>
+
+<div class="gap" data-lead="0"></div>
+
+<section id="kinds" class="in kinds">
+  <div class="head"><h2>An essay, a reading list or a bug.</h2><div class="tabs" id="tabs" role="tablist" aria-label="Kinds of work"></div></div>
+  <figure id="shot" role="tabpanel"></figure>
+</section>
+
+<div class="gap" data-lead="1"></div>
+
+<section id="dye" class="in dye">
+  <div class="head"><h2>Dye it any colour.</h2><p>These are the theme controls from the app’s settings. They are changing this page right now.</p></div>
+  <div class="vat" id="vat"></div>
+</section>
+
+<div class="gap" data-lead="2"></div>
+
+<section id="yours" class="in yours">
+  <h2>You hold the ends.</h2>
+  <dl>
+    <div><dt><span data-i="ok"></span>It asks first</dt><dd>An AI needs your yes before it changes a file or runs a command. You see the exact lines.</dd></div>
+    <div><dt><span data-i="back"></span>Undo knows its limits</dt><dd>It takes back only files Plait saw the AI write. Your own edits stay where they are.</dd></div>
+    <div><dt><span data-i="file"></span>Kept on your PC</dt><dd>Conversations are saved on your computer. What you send goes to the AI you picked.</dd></div>
+    <div><dt><span data-i="plug"></span>Bring any AI</dt><dd>Add local models through Ollama or LM Studio, or services such as OpenRouter, Mistral and DeepSeek. Each gets its own knot and colour.</dd></div>
+  </dl>
+</section>
+
+<section id="questions" class="in faq">
+  <h2>Before you install</h2>
+  <div>
+  <details><summary>What do I need?<i data-i="chev"></i></summary><p>A Windows PC and at least one AI account. Claude, ChatGPT and Gemini each connect through their maker’s own program: Claude Code, Codex and Antigravity CLI. You sign in there yourself, and Plait marks any AI that is missing or signed out.</p></details>
+  <details><summary>Will Windows warn me?<i data-i="chev"></i></summary><p>Probably. The setup file is not signed yet, so SmartScreen may show a warning. If Smart App Control is on, Windows blocks the file.</p></details>
+  <details><summary>Does it use up my plans faster?<i data-i="chev"></i></summary><p>Each AI uses its own plan, as it would without Plait. You see the tokens under every answer. A team uses the plan of every AI in it, which is why Plait asks before it starts one.</p></details>
+  <details><summary>Can it bring in my old chats?<i data-i="chev"></i></summary><p>Chats from Claude Code, Codex and Antigravity on the same PC show up by themselves. Chats from the Claude and ChatGPT websites come in through the export file that each site gives you.</p></details>
+  <details><summary>Is there a Mac version?<i data-i="chev"></i></summary><p>No. Plait runs on Windows only.</p></details>
+  </div>
+</section>
+
+<div class="gap" data-lead="0"></div>
+
+<section class="in close">
+  <div class="word"><canvas id="word2" aria-hidden="true"></canvas></div>
+  <h2 class="vh">Carry on</h2>
+  <div class="acts"><a class="b go acc big" data-get><span data-i="down"></span>Download for Windows</a><a class="b up big" href="design.html">See how it is designed</a></div>
+</section>
+</main>
+
+<footer class="in"><span class="brand"><span data-logo></span>Plait</span><p class="small soft">Plait is an independent project. It is not made or endorsed by Anthropic, OpenAI or Google. Work shown on this page is sample work.</p></footer>
+<script src="icons.js"></script><script src="cord.js"></script><script src="common.js"></script><script src="site.js"></script>
+</body>
+</html>
