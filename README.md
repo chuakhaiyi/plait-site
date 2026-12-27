@@ -6,4 +6,4 @@ The website for Plait, a Windows app that keeps your Claude, ChatGPT and Gemini 
 
 **Download:** [the latest release](https://github.com/chuakhaiyi/plait-site/releases/latest), for Windows
 
-This repository holds the website and the installers. The source code of the app is not here. Plait is an independent project and is not made or endorsed by Anthropic, OpenAI or Google.
+This repository holds the website and the installers. The app's source code is in [chuakhaiyi/plait](https://github.com/chuakhaiyi/plait), under the MIT licence. Plait is an independent project and is not made or endorsed by Anthropic, OpenAI or Google.
