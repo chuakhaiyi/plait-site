@@ -1,9 +1,11 @@
 /* Shared by both pages: icons, download address, theme. */
-const GET = 'https://github.com/chuakhaiyi/plait-site/releases/latest'; // the only place to change the download address
+// Change these two with every release. The test compares them with package.json and the built installer.
+const VERSION = '1.3.1', HASH = 'fe3bd98b9a2d574ec4a89e2b28bf7c422772797cf3d864280d6cab07cc368398';
+const FILE = `Plait-Setup-${VERSION}.exe`, GET = `https://github.com/chuakhaiyi/plait-site/releases/download/v${VERSION}/${FILE}`;
 const $ = i => document.getElementById(i), root = document.documentElement, nm = a => `<span class="ai ${a}">${ic(a)}${AI[a]}</span>`;
 const store = (() => { try { return JSON.parse(localStorage.plait || '{}'); } catch { return {}; } })(), keep = () => { try { localStorage.plait = JSON.stringify(store); } catch { /* private window */ } };
 function icons(el = document) { el.querySelectorAll('[data-i]').forEach(e => { if (!e.firstChild) e.innerHTML = ic(e.dataset.i); }); }
-icons(); document.querySelectorAll('[data-logo]').forEach(e => { e.innerHTML = LOGO; }); document.querySelectorAll('[data-get]').forEach(e => { e.href = GET; });
+icons(); document.querySelectorAll('[data-logo]').forEach(e => { e.innerHTML = LOGO; }); document.querySelectorAll('[data-v]').forEach(e => { e.textContent = VERSION; });
 
 // Everything drawn on canvas registers here and is drawn again when a colour changes.
 const drawn = [];

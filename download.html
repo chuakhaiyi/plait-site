@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Plait for Windows</title>
+<meta name="description" content="Download Plait, and see what to do if Windows shows a warning when you open it.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="plait.css"><link rel="stylesheet" href="download.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="brand" href="index.html" aria-label="Plait, home"><span data-logo></span>Plait</a>
+  <nav aria-label="Page"><a class="b" href="#warning">The warning</a><a class="b" href="#check">Check the file</a><a class="b" href="index.html#questions">Questions</a></nav>
+  <button class="b ico" id="theme" aria-label="Switch between light and dark" data-i="moon"></button>
+</div></header>
+<main id="main">
+<section class="in got">
+  <h1 id="title">Download Plait for Windows.</h1>
+  <p id="sub">Windows will probably show a warning when you open it. That is expected, and this page shows what to press.</p>
+  <div class="acts"><a class="b go acc big" id="get"><span data-i="down"></span><span id="getT">Download Plait</span></a></div>
+  <p class="small soft">Version <span data-v></span>, 105 MB, for Windows.</p>
+</section>
+
+<section class="in part" id="warning">
+  <div class="head"><h2>Windows does not know Plait yet.</h2><p>Windows trusts an app once many people have run it safely, or when it comes from the Microsoft Store. Plait is new and its setup file is not signed. This warning means “unknown”. It does not mean that Windows found a virus.</p></div>
+  <ol class="do">
+    <li><div><h3>If your browser holds the file back</h3><p>In Edge, open the downloads list, point at the file and press the three dots. Choose <b>Keep</b>, then <b>Show more</b> and <b>Keep anyway</b>. In Chrome, open the downloads list and choose to keep the file.</p></div>
+      <div class="win" role="img" aria-label="Drawing of a browser download list with the Plait setup file and a Keep button"><div class="row"><span data-i="file"></span><span class="nm"><b data-file></b><span>isn’t commonly downloaded</span></span></div><div class="acts"><span class="k hit">Keep</span><span class="k">Delete</span></div></div></li>
+    <li><div><h3>Open the file and press “More info”</h3><p>A blue window says “Windows protected your PC”. The only button you see first is <b>Don’t run</b>. Press the small <b>More info</b> link above it.</p></div>
+      <div class="win blue" role="img" aria-label="Drawing of the Windows warning with the More info link marked"><b class="t">Windows protected your PC</b><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span class="lk hit">More info</span></p><div class="acts"><span class="k">Don’t run</span></div></div></li>
+    <li><div><h3>Check the name, then press “Run anyway”</h3><p>The app should be <b data-file></b>. The publisher says <b>Unknown publisher</b>, because the file is not signed. If the name is different, stop and delete the file.</p></div>
+      <div class="win blue" role="img" aria-label="Drawing of the Windows warning with the Run anyway button marked"><b class="t">Windows protected your PC</b><p>App: <span data-file></span><br>Publisher: Unknown publisher</p><div class="acts"><span class="k hit">Run anyway</span><span class="k">Don’t run</span></div></div></li>
+  </ol>
+</section>
+
+<section class="in part stop">
+  <div class="head"><h2>When you should stop.</h2><p>Do not switch off your protection for Plait.</p></div>
+  <dl><div><dt>You got the file somewhere else</dt><dd>Delete it and download it from this page.</dd></div>
+  <div><dt>Your antivirus names a virus or a threat</dt><dd>Do not run the file. Delete it. That is a different message from the one above.</dd></div>
+  <div><dt>Smart App Control blocks it</dt><dd>There is no “Run anyway” in that case. Leave Smart App Control on. This version of Plait cannot run on that computer.</dd></div>
+  <div><dt>It is a school or work computer</dt><dd>Ask the people who look after it first.</dd></div></dl>
+</section>
+
+<section class="in part" id="check">
+  <div class="head"><h2>Check it yourself.</h2><p>Every file has a fingerprint. If yours matches the one here, your copy is the same file that Plait’s release holds. It does not prove that an app is safe, only that nobody changed it on the way.</p></div>
+  <p>Open PowerShell and paste this line:</p>
+  <div class="code"><code id="cmd"></code><button class="b up" data-copy="cmd"><span data-i="copy"></span>Copy</button></div>
+  <p>The result should be:</p>
+  <div class="code"><code id="hash"></code><button class="b up" data-copy="hash"><span data-i="copy"></span>Copy</button></div>
+  <p class="soft" id="said" role="status"></p>
+</section>
+</main>
+<footer class="in"><a class="b up big" href="index.html"><span data-i="back"></span>Back to Plait</a><p class="small soft">Plait is an independent project. It is not made or endorsed by Anthropic, OpenAI, Google or Microsoft. The windows on this page are drawings, and yours may look a little different.</p></footer>
+<script src="icons.js"></script><script src="cord.js"></script><script src="common.js"></script><script src="download.js"></script>
+</body>
+</html>

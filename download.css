@@ -1,0 +1,14 @@
+.got{padding-top:clamp(28px,7vh,80px)}.got h1{max-width:15ch}.got>p{max-width:56ch;margin-top:20px}.got .acts{margin:28px 0 14px}.got>.small{margin-top:0}
+.part{padding-top:clamp(88px,11vw,150px)}h3{font:640 21px/1.3 var(--display);letter-spacing:-.01em}
+.do{list-style:none;margin:0;padding:0;counter-reset:n}.do li{counter-increment:n;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px 72px;align-items:center;padding-block:36px}
+.do li>div:first-child{position:relative;padding-left:58px}.do li>div:first-child::before{content:counter(n);position:absolute;left:0;top:-9px;font:650 40px/1.1 var(--display);color:var(--accent)}
+.do p{margin-top:10px;max-width:54ch;color:var(--soft)}.do p b{color:var(--ink);font-weight:620}
+.win{padding:22px 24px;border-radius:14px;background:var(--lift);box-shadow:var(--edge),var(--s2);font-size:15px;line-height:1.5}
+.win .row{display:flex;gap:12px;align-items:center}.nm{display:grid;min-width:0;overflow-wrap:anywhere}.nm>span{color:var(--soft)}
+.win .acts{margin-top:20px;justify-content:flex-end}.win .t{display:block;font-size:19px;font-weight:600}
+.k{padding:7px 18px;border-radius:5px;border:1px solid currentColor;font-weight:550}
+.blue{background:oklch(.42 .13 255);color:oklch(1 0 0)}.do .blue p{color:inherit;margin-top:12px;overflow-wrap:anywhere}.lk{text-decoration:underline;white-space:nowrap}.blue .lk{margin-left:7px}
+.hit{outline:3px solid var(--chatgpt);outline-offset:4px;border-radius:5px}.blue .hit{outline-color:oklch(.86 .13 85)}
+.stop dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}.stop dt{font-weight:640;font-size:18px}.stop dd{margin:6px 0 0;color:var(--soft);max-width:48ch}
+#check>p{margin:22px 0 10px}.code{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;border-radius:16px;background:var(--well)}.code code{font:15px/1.6 'Cascadia Code',Consolas,monospace;overflow-wrap:anywhere;min-width:0}
+@media (max-width:860px){.do li{grid-template-columns:minmax(0,1fr)}.stop dl{grid-template-columns:minmax(0,1fr)}.code{flex-direction:column;align-items:flex-start;padding:18px}}
