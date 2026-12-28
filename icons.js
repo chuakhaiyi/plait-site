@@ -34,7 +34,14 @@ const KNOTS=['M4 12c0-5 8-5 8 0s8 5 8 0-8-5-8 0M4 12c0 3.500 3.500 4.600 6 3','M
 // Lanes: the AI at work runs in the centre, the others wait at the sides and swap in.
 function lanes(segs){const used=[...new Set(segs.map(s=>s.ai))],pos={};pos[segs[0].ai]=0;used.filter(a=>a!==segs[0].ai).forEach((a,i)=>pos[a]=i?1:-1);
  return segs.map((s,i)=>{if(i&&pos[s.ai]!==0){const o=segs[i-1].ai,p=pos[s.ai];pos[s.ai]=0;pos[o]=p}return{...pos}})}
-function cord(w){const segs=w.segs.slice(-5),n=segs.length,L=lanes(segs),W=120,x=14,sw=(W-(n-1)*x)/n,y=v=>13+v*8;let thin='',thick='';
- L.forEach((p,i)=>{const a=i*(sw+x)+2,b=a+sw;for(const k in p){const on=p[k]===0;const l=`<path class="${on?'a':''}" stroke="var(--${k})" stroke-width="${on?4.5:1.6}" opacity="${on?1:.45}" d="M${a} ${y(p[k])}H${b}"/>`;on?thick+=l:thin+=l;
-  if(L[i+1]){const q=L[i+1][k],m=b+x/2,mv=p[k]!==q,inn=q===0;const c=`<path stroke="var(--${k})" stroke-width="${mv?(inn?4.5:2.4):(on?4.5:1.6)}" opacity="${mv||on?1:.45}" d="M${b} ${y(p[k])}C${m} ${y(p[k])} ${m} ${y(q)} ${b+x} ${y(q)}"/>`;inn?thick+=c:thin+=c}}});
- return `<svg class="cord" viewBox="0 0 148 26" role="img" aria-label="${names(w)}">${thin}${thick}<svg x="129" y="4" width="18" height="18" viewBox="0 0 24 24" stroke="var(--${last(w)})" stroke-width="2"><path d="${I[last(w)]}"/></svg></svg>`}
+// One unbroken ribbon along points [along, across, width]. Its width changes smoothly, so a thin strand grows into a thick one without a seam.
+const ease=t=>t*t*(3-2*t),bend=(a,b,p,q,v,w)=>Array.from({length:13},(_,i)=>{const t=i/12,e=ease(t);return[a+(b-a)*t,p+(q-p)*e,v+(w-v)*e]});
+function ribbon(P,o={}){const f=v=>+v.toFixed(2),A=[],B=[],at=(x,y)=>o.down?`${f(y)} ${f(x)}`:`${f(x)} ${f(y)}`,cap=(i,to)=>`A${f(P[i][2]/2)} ${f(P[i][2]/2)} 0 0 ${o.down?0:1} ${to}`;
+ P.forEach(([x,y,w],i)=>{const a=P[i-1]||P[i],b=P[i+1]||P[i],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,h=w/2;A.push(at(x+dy/l*h,y-dx/l*h));B.unshift(at(x-dy/l*h,y+dx/l*h))});
+ return`<path class="${o.cls||'a'}" fill="var(--${o.ai})" stroke="var(--${o.ai})" stroke-width="0" d="M${A.join('L')}${o.round?cap(P.length-1,B[0]):'L'+B[0]}${B.length>1?'L'+B.slice(1).join('L'):''}${o.round?cap(0,A[0]):''}Z"/>`}
+// Each AI is one strand from end to end. Where two cross, the one taking over passes on top.
+function cord(w,live){const segs=w.segs.slice(-5),n=segs.length,L=lanes(segs),W=120,x=n>3?17:22,sw=(W-(n-1)*x)/n,y=v=>13+v*8,wd=v=>v?1.6:4.5,from=i=>i*(sw+x)+2;let all='',top='';
+ for(const k of Object.keys(L[0]).sort((a,b)=>(L[n-1][a]===0)-(L[n-1][b]===0))){const P=[[2+wd(L[0][k])/2,y(L[0][k]),wd(L[0][k])]];
+  for(let i=0;i<n-1;i++){const p=L[i][k],q=L[i+1][k],b=from(i)+sw;if(p===q)continue;const c=bend(b,b+x,y(p),y(q),wd(p),wd(q));P.push(...c);if(q===0)top+=ribbon(c,{ai:k})}
+  const e=L[n-1][k];P.push([W+2-wd(e)/2,y(e),wd(e)]);all+=ribbon(P,{ai:k,round:true})}
+ return `<svg class="cord" viewBox="0 0 148 26" role="img" aria-label="${names(w)}">${all}${top}${live?`<path class="flow" d="M${from(n-1)+2} 13H${W}"/>`:''}<svg x="129" y="4" width="18" height="18" viewBox="0 0 24 24" stroke="var(--${last(w)})" stroke-width="2"><path d="${I[last(w)]}"/></svg></svg>`}
