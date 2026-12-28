@@ -17,8 +17,8 @@ drawn.push(() => { word.draw(); tie(); });
 let size = innerWidth; addEventListener('resize', () => { if (innerWidth === size) return; size = innerWidth; clearTimeout(tie.t); tie.t = setTimeout(() => { word.layout(); word.draw(); tie(); }, 120); });
 
 const NAME = { sync: 'Sync', tune: 'Settings', pen: 'Write', find: 'Find', send: 'Send', clip: 'Attach', plus: 'Add', chev: 'Open', back: 'Back', side: 'Sidebar', who: 'Who did what', moon: 'Dark', ok: 'Done', file: 'File', copy: 'Copy', tray: 'Unfiled', bin: 'Delete', clock: 'Wait', tag: 'Label', leaf: 'Biology', column: 'History', code: 'Code', flask: 'Lab', book: 'Reading', compass: 'Explore', chart: 'Numbers', music: 'Music', case: 'Work', bulb: 'Ideas', globe: 'Web', plug: 'Tools', stop: 'Stop', slash: 'Command', heart: 'Personal' };
-KNOTS.forEach((k, i) => { I['knot' + i] = k; }); // the knots that an AI you add receives
-$('knots').innerHTML = [...STRANDS.map(a => [a, AI[a], a]), ...KNOTS.map((k, i) => ['knot' + i, 'Added AI', ''])].map(([k, n, c]) => `<button class="${c}" data-k="${k}">${ic(k)}${n}</button>`).join('');
+SPARE.forEach(k => { I['mark-' + k] = MARKS[k]; }); // the symbols you can give an AI
+$('knots').innerHTML = [...STRANDS.map(a => [a, AI[a], a]), ...SPARE.map(k => ['mark-' + k, k[0].toUpperCase() + k.slice(1), ''])].map(([k, n, c]) => `<button class="${c}" data-k="${k}">${ic(k)}${n}</button>`).join('');
 $('set').innerHTML = Object.entries(NAME).map(([k, n]) => `<button data-k="${k}">${ic(k)}${n}</button>`).join('');
 $('icons').onclick = async e => { const b = e.target.closest('[data-k]'); if (!b) return; const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${I[b.dataset.k]}"/></svg>`; try { await navigator.clipboard.writeText(svg); $('said').textContent = `Copied ${b.textContent}.`; } catch { $('said').textContent = 'The browser did not allow copying here.'; } };
 
