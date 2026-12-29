@@ -52,7 +52,8 @@ const TEAM = [
   ['/swarm', 'claude', [['gemini', 'Builds the week view', 'Writes week.html'], ['chatgpt', 'Writes the clash check', 'Writes clash.js'], ['claude', 'Writes the tests', 'Writes clash.test.js']], 'One AI splits a big job and gives each part its own files. It checks the real result and sends a failed part back once.'],
   ['/council', 'gemini', [['claude', 'Researches the question', 'On its own'], ['chatgpt', 'Researches the question', 'On its own'], ['gemini', 'Researches the question', 'On its own']], 'Several AIs research the same question without seeing each other. Then one shows where they agree and where they do not.'],
   ['/compare', 'claude', [['claude', 'Answers', 'As answer B'], ['chatgpt', 'Answers', 'As answer C'], ['gemini', 'Answers', 'As answer A']], 'All of them answer. The judge gets the answers shuffled and without names, so no AI can favour its own.'],
-  ['/review', 'chatgpt', [['claude', 'Tries to break the last answer', 'Must prove each problem it reports']], 'A different AI goes through the last answer once. Then each finding is checked before you see it.'],
+  ['/debate', 'claude', [['chatgpt', 'Argues for one side', 'Answers the other side once'], ['gemini', 'Argues for the other', 'Answers the other side once']], 'Two AIs argue opposite sides. A third judges without names, opens the sources that matter, and may say that it depends.'],
+  ['/review', 'chatgpt', [['claude', 'Tries to break the last answer', 'Must prove each problem it reports'], ['gemini', 'Tries to break it too', 'Does not see the other review']], 'Two other AIs go through the last answer once. Then each finding is checked before you see it.'],
   ['@gemini', 'claude', [['gemini', 'Answers one question on the side', 'Changes no files']], 'Ask another AI something without handing over the work. The answer joins the conversation.'],
 ];
 tabs($('cmds'), TEAM.map(t => ({ t, html: t[0] })), ({ t: [, lead, jobs, note] }) => {
