@@ -27,7 +27,13 @@ You use more than one AI, and lose track of which one helped with what. Plait ke
 - **Keep going at a limit.** When one AI runs out, another carries on from the same place.
 - **Sort work your way.** Make a space for each course, project or hobby, and drag chats into it.
 - **Let them work together.** Ask several AIs at once, or let one lead a team.
+- **Give a space the whole goal.** Its coordinator splits it into jobs for your AIs, shows them on one board, and checks which files really changed. Good for an assignment, a feature with tests, a comparison or a long clean-up.
 - **Set it and leave it.** Automations run on the days you choose, while Plait is open or waiting by the clock.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/coordinator-dark.webp">
+  <img src=".github/readme/coordinator-light.webp" alt="The board of a space for a history essay. Claude and ChatGPT each draft a part, a reference list by Gemini needs a look because no file changed, the outline is ready, and a check of the quotes comes next.">
+</picture>
 
 <img src=".github/readme/drag.gif" alt="A chat is picked up from one space and dropped on another in the sidebar.">
 
