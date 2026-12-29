@@ -35,7 +35,10 @@ You use more than one AI, and lose track of which one helped with what. Plait ke
   <img src=".github/readme/coordinator-light.webp" alt="The board of a space for a history essay. Claude and ChatGPT each draft a part, a reference list by Gemini needs a look because no file changed, the outline is ready, and a check of the quotes comes next.">
 </picture>
 
-<img src=".github/readme/drag.gif" alt="A chat is picked up from one space and dropped on another in the sidebar.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/drag-dark.webp">
+  <img src=".github/readme/drag-light.webp" alt="Two unfiled chats are picked up one after the other and dropped on their spaces, BIO 204 and History seminar, in the sidebar.">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/autos-dark.webp">
