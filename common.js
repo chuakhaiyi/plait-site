@@ -1,6 +1,6 @@
 /* Shared by both pages: icons, download address, theme. */
 // Change these two with every release. The test compares them with package.json and the built installer.
-const VERSION = '1.21.0', HASH = 'b9acb982bc56b7bd92ae9767068737b6ea912254c840473ea25dc70957e7552d';
+const VERSION = '1.21.1', HASH = '996a93fce4593c8056a709bd2a30c3cc45826814c9416fcfc8ee840b7af40b76';
 const FILE = `Plait-Setup-${VERSION}.exe`, GET = `https://github.com/chuakhaiyi/plait-site/releases/download/v${VERSION}/${FILE}`;
 const $ = i => document.getElementById(i), root = document.documentElement, nm = a => `<span class="ai ${a}">${ic(a)}${AI[a]}</span>`;
 const store = (() => { try { return JSON.parse(localStorage.plait || '{}'); } catch { return {}; } })(), keep = () => { try { localStorage.plait = JSON.stringify(store); } catch { /* private window */ } };
