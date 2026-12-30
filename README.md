@@ -27,7 +27,7 @@ You use more than one AI, and lose track of which one helped with what. Plait ke
 - **Keep going at a limit.** When one AI runs out, another carries on from the same place.
 - **Sort work your way.** Make a space for each course, project or hobby, and drag chats into it.
 - **Let them work together.** Ask several AIs at once, or let one lead a team.
-- **Give a space the whole goal.** Its coordinator splits it into jobs for your AIs, shows them on one board, and checks which files really changed. Good for an assignment, a feature with tests, a comparison or a long clean-up.
+- **Give a space a goal.** Plait splits it into jobs for your AIs, shows them on one board, and checks which files really changed. Good for an assignment, a feature with tests, a comparison or a long clean-up.
 - **Set it and leave it.** Automations run on the days you choose, while Plait is open or waiting by the clock.
 
 <picture>
