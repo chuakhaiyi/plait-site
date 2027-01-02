@@ -40,8 +40,9 @@ function ribbon(P,o={}){const f=v=>+v.toFixed(2),A=[],B=[],at=(x,y)=>o.down?`${f
  P.forEach(([x,y,w],i)=>{const a=P[i-1]||P[i],b=P[i+1]||P[i],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,h=w/2;A.push(at(x+dy/l*h,y-dx/l*h));B.unshift(at(x-dy/l*h,y+dx/l*h))});
  return`<path class="${o.cls||'a'}" fill="var(--${o.ai})" stroke="var(--${o.ai})" stroke-width="0" d="M${A.join('L')}${o.round?cap(P.length-1,B[0]):'L'+B[0]}${B.length>1?'L'+B.slice(1).join('L'):''}${o.round?cap(0,A[0]):''}Z"/>`}
 // Each AI is one strand from end to end. Where two cross, the one taking over passes on top.
+const lights=(d,c='run')=>[0,1,2].map(i=>`<path class="${c} lit${i}" d="${d}"/>`).join('');
 function cord(w,live){const segs=w.segs.slice(-5),n=segs.length,L=lanes(segs),W=120,x=n>3?17:22,sw=(W-(n-1)*x)/n,y=v=>13+v*8,wd=v=>v?1.6:4.5,from=i=>i*(sw+x)+2;let all='',top='';
  for(const k of Object.keys(L[0]).sort((a,b)=>(L[n-1][a]===0)-(L[n-1][b]===0))){const P=[[2+wd(L[0][k])/2,y(L[0][k]),wd(L[0][k])]];
   for(let i=0;i<n-1;i++){const p=L[i][k],q=L[i+1][k],b=from(i)+sw;if(p===q)continue;const c=bend(b,b+x,y(p),y(q),wd(p),wd(q));P.push(...c);if(q===0)top+=ribbon(c,{ai:k})}
   const e=L[n-1][k];P.push([W+2-wd(e)/2,y(e),wd(e)]);all+=ribbon(P,{ai:k,round:true})}
- return `<svg class="cord" viewBox="0 0 148 26" role="img" aria-label="${names(w)}">${all}${top}${live?`<path class="flow" d="M${from(n-1)+2} 13H${W}"/>`:''}<svg x="129" y="4" width="18" height="18" viewBox="0 0 24 24" stroke="var(--${last(w)})" stroke-width="2"><path d="${I[last(w)]}"/></svg></svg>`}
+ return `<svg class="cord" viewBox="0 0 148 26" role="img" aria-label="${names(w)}">${all}${top}${live?lights(`M${from(n-1)+2} 13H${W}`,'flow'):''}<svg x="129" y="4" width="18" height="18" viewBox="0 0 24 24" stroke="var(--${last(w)})" stroke-width="2"><path d="${I[last(w)]}"/></svg></svg>`}
